@@ -1,0 +1,595 @@
+{
+  "summary": {
+    "PASS": 59,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 6
+  },
+  "tests": [
+    {
+      "module": "PDF",
+      "test": "PyMuPDF page and text extraction",
+      "mode": "Offline",
+      "expected": "[1, true]",
+      "actual": "[1, true]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Extraction",
+      "test": "JSON fenced response",
+      "mode": "Offline",
+      "expected": "[{\"x\": 1}]",
+      "actual": "[{\"x\": 1}]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Extraction",
+      "test": "Four independent obligations",
+      "mode": "Offline",
+      "expected": "4",
+      "actual": "4",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Extraction",
+      "test": "Source quotes verified",
+      "mode": "Offline",
+      "expected": "4",
+      "actual": "4",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Extraction",
+      "test": "Invented quote flagged",
+      "mode": "Offline",
+      "expected": "false",
+      "actual": "false",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Extraction",
+      "test": "Empty array supported",
+      "mode": "Offline",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Retrieval",
+      "test": "Policy and control loading",
+      "mode": "Offline",
+      "expected": "[4, 4]",
+      "actual": "[4, 4]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Retrieval",
+      "test": "Top-two evidence includes POL-001",
+      "mode": "Offline",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Retrieval",
+      "test": "Top-two evidence includes POL-002",
+      "mode": "Offline",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Retrieval",
+      "test": "Top-two evidence includes POL-003",
+      "mode": "Offline",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Retrieval",
+      "test": "Top-two evidence includes POL-004",
+      "mode": "Offline",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Gap analysis",
+      "test": "Expected status for each obligation (mocked LLM)",
+      "mode": "Offline",
+      "expected": "{\"OBL-001\": \"Non-compliant\", \"OBL-002\": \"Non-compliant\", \"OBL-003\": \"Compliant\", \"OBL-004\": \"Compliant\"}",
+      "actual": "{\"OBL-001\": \"Non-compliant\", \"OBL-002\": \"Non-compliant\", \"OBL-003\": \"Compliant\", \"OBL-004\": \"Compliant\"}",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Gap analysis",
+      "test": "Expected owners",
+      "mode": "Offline",
+      "expected": "{\"OBL-001\": \"IAM Team\", \"OBL-002\": \"Infrastructure Team\", \"OBL-003\": \"IT Security Team\", \"OBL-004\": \"SOC Team\"}",
+      "actual": "{\"OBL-001\": \"IAM Team\", \"OBL-002\": \"Infrastructure Team\", \"OBL-003\": \"IT Security Team\", \"OBL-004\": \"SOC Team\"}",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Gap analysis",
+      "test": "Unknown control must not pass",
+      "mode": "Offline",
+      "expected": "\"Insufficient evidence\"",
+      "actual": "\"Insufficient evidence\"",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Gap analysis",
+      "test": "Unverified regulatory quote must not pass",
+      "mode": "Offline",
+      "expected": "\"Insufficient evidence\"",
+      "actual": "\"Insufficient evidence\"",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Gap analysis",
+      "test": "Unique finding IDs",
+      "mode": "Offline",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Storage",
+      "test": "Documents survive independent DB read",
+      "mode": "Offline",
+      "expected": "[{\"filename\": \"synthetic_test.pdf\", \"pages\": [{\"page_number\": 1, \"text\": \"Clause 1: Privileged user access must be reviewed every 90 days.\\nClause 2: System access logs must be retained for 12 months.\\nClause 3: MFA is mandatory for all privileged accounts.\\nClause 4: Security incidents must be reported within 24 hours.\\nClause 5: This document provides background information.\"}]}]",
+      "actual": "[{\"filename\": \"synthetic_test.pdf\", \"pages\": [{\"page_number\": 1, \"text\": \"Clause 1: Privileged user access must be reviewed every 90 days.\\nClause 2: System access logs must be retained for 12 months.\\nClause 3: MFA is mandatory for all privileged accounts.\\nClause 4: Security incidents must be reported within 24 hours.\\nClause 5: This document provides background information.\"}]}]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Storage",
+      "test": "Obligations round trip",
+      "mode": "Offline",
+      "expected": "[{\"applicable_to\": \"Banks\", \"category\": \"Access Review\", \"citation_verified\": true, \"clause\": \"1\", \"deadline\": null, \"frequency\": null, \"obligation_id\": \"OBL-001\", \"page_number\": 1, \"plain_language_summary\": \"Privileged user access must be reviewed every 90 days.\", \"requirement\": \"Privileged user access must be reviewed every 90 days.\", \"review_status\": \"Pending\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"Privileged user access must be reviewed every 90 days.\", \"title\": \"Access Review\"}, {\"applicable_to\": \"Banks\", \"category\": \"Log Retention\", \"citation_verified\": true, \"clause\": \"2\", \"deadline\": null, \"frequency\": null, \"obligation_id\": \"OBL-002\", \"page_number\": 1, \"plain_language_summary\": \"System access logs must be retained for 12 months.\", \"requirement\": \"System access logs must be retained for 12 months.\", \"review_status\": \"Pending\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"System access logs must be retained for 12 months.\", \"title\": \"Log Retention\"}, {\"applicable_to\": \"Banks\", \"category\": \"MFA\", \"citation_verified\": true, \"clause\": \"3\", \"deadline\": null, \"frequency\": null, \"obligation_id\": \"OBL-003\", \"page_number\": 1, \"plain_language_summary\": \"MFA is mandatory for all privileged accounts.\", \"requirement\": \"MFA is mandatory for all privileged accounts.\", \"review_status\": \"Pending\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"MFA is mandatory for all privileged accounts.\", \"title\": \"MFA\"}, {\"applicable_to\": \"Banks\", \"category\": \"Incident Reporting\", \"citation_verified\": true, \"clause\": \"4\", \"deadline\": null, \"frequency\": null, \"obligation_id\": \"OBL-004\", \"page_number\": 1, \"plain_language_summary\": \"Security incidents must be reported within 24 hours.\", \"requirement\": \"Security incidents must be reported within 24 hours.\", \"review_status\": \"Pending\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"Security incidents must be reported within 24 hours.\", \"title\": \"Incident Reporting\"}]",
+      "actual": "[{\"applicable_to\": \"Banks\", \"category\": \"Access Review\", \"citation_verified\": true, \"clause\": \"1\", \"deadline\": null, \"frequency\": null, \"obligation_id\": \"OBL-001\", \"page_number\": 1, \"plain_language_summary\": \"Privileged user access must be reviewed every 90 days.\", \"requirement\": \"Privileged user access must be reviewed every 90 days.\", \"review_status\": \"Pending\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"Privileged user access must be reviewed every 90 days.\", \"title\": \"Access Review\"}, {\"applicable_to\": \"Banks\", \"category\": \"Log Retention\", \"citation_verified\": true, \"clause\": \"2\", \"deadline\": null, \"frequency\": null, \"obligation_id\": \"OBL-002\", \"page_number\": 1, \"plain_language_summary\": \"System access logs must be retained for 12 months.\", \"requirement\": \"System access logs must be retained for 12 months.\", \"review_status\": \"Pending\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"System access logs must be retained for 12 months.\", \"title\": \"Log Retention\"}, {\"applicable_to\": \"Banks\", \"category\": \"MFA\", \"citation_verified\": true, \"clause\": \"3\", \"deadline\": null, \"frequency\": null, \"obligation_id\": \"OBL-003\", \"page_number\": 1, \"plain_language_summary\": \"MFA is mandatory for all privileged accounts.\", \"requirement\": \"MFA is mandatory for all privileged accounts.\", \"review_status\": \"Pending\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"MFA is mandatory for all privileged accounts.\", \"title\": \"MFA\"}, {\"applicable_to\": \"Banks\", \"category\": \"Incident Reporting\", \"citation_verified\": true, \"clause\": \"4\", \"deadline\": null, \"frequency\": null, \"obligation_id\": \"OBL-004\", \"page_number\": 1, \"plain_language_summary\": \"Security incidents must be reported within 24 hours.\", \"requirement\": \"Security incidents must be reported within 24 hours.\", \"review_status\": \"Pending\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"Security incidents must be reported within 24 hours.\", \"title\": \"Incident Reporting\"}]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Cache",
+      "test": "Initial cache miss",
+      "mode": "Offline",
+      "expected": "null",
+      "actual": "null",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Cache",
+      "test": "Saved results reused",
+      "mode": "Offline",
+      "expected": "[{\"citation_verified\": true, \"clause\": \"1\", \"confidence_score\": 100, \"control_evidence\": \"Access review every 180 days\", \"control_id\": \"CTL-001\", \"current\": \"Access review every 180 days\", \"evidence_verified\": true, \"finding_id\": \"GAP-8495E81E31AB\", \"gap_description\": \"Demo gap comparison\", \"obligation_id\": \"OBL-001\", \"owner\": \"IAM Team\", \"page_number\": 1, \"policy_evidence\": \"Privileged user access must be reviewed every 180 days.\", \"policy_id\": \"POL-001\", \"recommended_action\": \"Align control with requirement\", \"required\": \"Privileged user access must be reviewed every 90 days.\", \"requirement\": \"Privileged user access must be reviewed every 90 days.\", \"review_status\": \"Pending\", \"severity\": \"High\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"Privileged user access must be reviewed every 90 days.\", \"status\": \"Non-compliant\"}, {\"citation_verified\": true, \"clause\": \"2\", \"confidence_score\": 100, \"control_evidence\": \"Logs retained for 6 months\", \"control_id\": \"CTL-002\", \"current\": \"Logs retained for 6 months\", \"evidence_verified\": true, \"finding_id\": \"GAP-8800731B9ECF\", \"gap_description\": \"Demo gap comparison\", \"obligation_id\": \"OBL-002\", \"owner\": \"Infrastructure Team\", \"page_number\": 1, \"policy_evidence\": \"System access logs must be retained for 6 months.\", \"policy_id\": \"POL-002\", \"recommended_action\": \"Align control with requirement\", \"required\": \"System access logs must be retained for 12 months.\", \"requirement\": \"System access logs must be retained for 12 months.\", \"review_status\": \"Pending\", \"severity\": \"Medium\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"System access logs must be retained for 12 months.\", \"status\": \"Non-compliant\"}, {\"citation_verified\": true, \"clause\": \"3\", \"confidence_score\": 100, \"control_evidence\": \"MFA enabled for all privileged accounts\", \"control_id\": \"CTL-003\", \"current\": \"MFA enabled for all privileged accounts\", \"evidence_verified\": true, \"finding_id\": \"GAP-911F03FAC994\", \"gap_description\": \"Demo gap comparison\", \"obligation_id\": \"OBL-003\", \"owner\": \"IT Security Team\", \"page_number\": 1, \"policy_evidence\": \"MFA is mandatory for all privileged accounts.\", \"policy_id\": \"POL-003\", \"recommended_action\": \"Align control with requirement\", \"required\": \"MFA is mandatory for all privileged accounts.\", \"requirement\": \"MFA is mandatory for all privileged accounts.\", \"review_status\": \"Pending\", \"severity\": \"None\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"MFA is mandatory for all privileged accounts.\", \"status\": \"Compliant\"}, {\"citation_verified\": true, \"clause\": \"4\", \"confidence_score\": 100, \"control_evidence\": \"Security incidents reported within 24 hours\", \"control_id\": \"CTL-004\", \"current\": \"Security incidents reported within 24 hours\", \"evidence_verified\": true, \"finding_id\": \"GAP-A7A48D0BE3B1\", \"gap_description\": \"Demo gap comparison\", \"obligation_id\": \"OBL-004\", \"owner\": \"SOC Team\", \"page_number\": 1, \"policy_evidence\": \"Security incidents must be reported within 24 hours.\", \"policy_id\": \"POL-004\", \"recommended_action\": \"Align control with requirement\", \"required\": \"Security incidents must be reported within 24 hours.\", \"requirement\": \"Security incidents must be reported within 24 hours.\", \"review_status\": \"Pending\", \"severity\": \"None\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"Security incidents must be reported within 24 hours.\", \"status\": \"Compliant\"}]",
+      "actual": "[{\"citation_verified\": true, \"clause\": \"1\", \"confidence_score\": 100, \"control_evidence\": \"Access review every 180 days\", \"control_id\": \"CTL-001\", \"current\": \"Access review every 180 days\", \"evidence_verified\": true, \"finding_id\": \"GAP-8495E81E31AB\", \"gap_description\": \"Demo gap comparison\", \"obligation_id\": \"OBL-001\", \"owner\": \"IAM Team\", \"page_number\": 1, \"policy_evidence\": \"Privileged user access must be reviewed every 180 days.\", \"policy_id\": \"POL-001\", \"recommended_action\": \"Align control with requirement\", \"required\": \"Privileged user access must be reviewed every 90 days.\", \"requirement\": \"Privileged user access must be reviewed every 90 days.\", \"review_status\": \"Pending\", \"severity\": \"High\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"Privileged user access must be reviewed every 90 days.\", \"status\": \"Non-compliant\"}, {\"citation_verified\": true, \"clause\": \"2\", \"confidence_score\": 100, \"control_evidence\": \"Logs retained for 6 months\", \"control_id\": \"CTL-002\", \"current\": \"Logs retained for 6 months\", \"evidence_verified\": true, \"finding_id\": \"GAP-8800731B9ECF\", \"gap_description\": \"Demo gap comparison\", \"obligation_id\": \"OBL-002\", \"owner\": \"Infrastructure Team\", \"page_number\": 1, \"policy_evidence\": \"System access logs must be retained for 6 months.\", \"policy_id\": \"POL-002\", \"recommended_action\": \"Align control with requirement\", \"required\": \"System access logs must be retained for 12 months.\", \"requirement\": \"System access logs must be retained for 12 months.\", \"review_status\": \"Pending\", \"severity\": \"Medium\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"System access logs must be retained for 12 months.\", \"status\": \"Non-compliant\"}, {\"citation_verified\": true, \"clause\": \"3\", \"confidence_score\": 100, \"control_evidence\": \"MFA enabled for all privileged accounts\", \"control_id\": \"CTL-003\", \"current\": \"MFA enabled for all privileged accounts\", \"evidence_verified\": true, \"finding_id\": \"GAP-911F03FAC994\", \"gap_description\": \"Demo gap comparison\", \"obligation_id\": \"OBL-003\", \"owner\": \"IT Security Team\", \"page_number\": 1, \"policy_evidence\": \"MFA is mandatory for all privileged accounts.\", \"policy_id\": \"POL-003\", \"recommended_action\": \"Align control with requirement\", \"required\": \"MFA is mandatory for all privileged accounts.\", \"requirement\": \"MFA is mandatory for all privileged accounts.\", \"review_status\": \"Pending\", \"severity\": \"None\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"MFA is mandatory for all privileged accounts.\", \"status\": \"Compliant\"}, {\"citation_verified\": true, \"clause\": \"4\", \"confidence_score\": 100, \"control_evidence\": \"Security incidents reported within 24 hours\", \"control_id\": \"CTL-004\", \"current\": \"Security incidents reported within 24 hours\", \"evidence_verified\": true, \"finding_id\": \"GAP-A7A48D0BE3B1\", \"gap_description\": \"Demo gap comparison\", \"obligation_id\": \"OBL-004\", \"owner\": \"SOC Team\", \"page_number\": 1, \"policy_evidence\": \"Security incidents must be reported within 24 hours.\", \"policy_id\": \"POL-004\", \"recommended_action\": \"Align control with requirement\", \"required\": \"Security incidents must be reported within 24 hours.\", \"requirement\": \"Security incidents must be reported within 24 hours.\", \"review_status\": \"Pending\", \"severity\": \"None\", \"source_document\": \"synthetic_test.pdf\", \"source_text\": \"Security incidents must be reported within 24 hours.\", \"status\": \"Compliant\"}]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Cache",
+      "test": "Policy change invalidates cache",
+      "mode": "Offline",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Database",
+      "test": "Four findings persisted",
+      "mode": "Offline",
+      "expected": "4",
+      "actual": "4",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Database",
+      "test": "Duplicate save does not add rows",
+      "mode": "Offline",
+      "expected": "4",
+      "actual": "4",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Remediation",
+      "test": "Two gap action owners",
+      "mode": "Offline",
+      "expected": "[\"IAM Team\", \"Infrastructure Team\"]",
+      "actual": "[\"IAM Team\", \"Infrastructure Team\"]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Remediation",
+      "test": "Proposed target dates persist",
+      "mode": "Offline",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Officer review",
+      "test": "Approved",
+      "mode": "Offline",
+      "expected": "\"Approved\"",
+      "actual": "\"Approved\"",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Officer review",
+      "test": "Edited",
+      "mode": "Offline",
+      "expected": "\"Edited\"",
+      "actual": "\"Edited\"",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Officer review",
+      "test": "Rejected",
+      "mode": "Offline",
+      "expected": "\"Rejected\"",
+      "actual": "\"Rejected\"",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Audit",
+      "test": "Three audit events",
+      "mode": "Offline",
+      "expected": "3",
+      "actual": "3",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Audit",
+      "test": "Edit before and after preserved",
+      "mode": "Offline",
+      "expected": "[\"Align control with requirement\", \"Officer revised action\"]",
+      "actual": "[\"Align control with requirement\", \"Officer revised action\"]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Database",
+      "test": "Reinitialization preserves audit records",
+      "mode": "Offline",
+      "expected": "3",
+      "actual": "3",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Remediation",
+      "test": "Rejected gap excluded",
+      "mode": "Offline",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Remediation",
+      "test": "Approved gap action is open",
+      "mode": "Offline",
+      "expected": "\"Open\"",
+      "actual": "\"Open\"",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "LangGraph",
+      "test": "Historical path without LLM",
+      "mode": "Offline",
+      "expected": "[\"Completed\", 4, 2]",
+      "actual": "[\"Completed\", 4, 2]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "LangGraph",
+      "test": "Fresh path with mocked LLM",
+      "mode": "Offline",
+      "expected": "[\"Completed\", 4, 4, 2]",
+      "actual": "[\"Completed\", 4, 4, 2]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "LangGraph",
+      "test": "Four synthetic circulars (mocked LLM)",
+      "mode": "Offline",
+      "expected": "[4, 4, 4, 2, 4, 1]",
+      "actual": "[4, 4, 4, 2, 4, 1]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Policy QA",
+      "test": "Supported answer with verified citation",
+      "mode": "Offline",
+      "expected": "[\"Answered\", \"POL-003\", 1]",
+      "actual": "[\"Answered\", \"POL-003\", 1]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Policy QA",
+      "test": "Repeated question is cached",
+      "mode": "Offline",
+      "expected": "[true, false]",
+      "actual": "[true, false]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Policy QA",
+      "test": "Unrelated question refused",
+      "mode": "Offline",
+      "expected": "\"Insufficient evidence\"",
+      "actual": "\"Insufficient evidence\"",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Policy QA",
+      "test": "Fabricated quote refused",
+      "mode": "Offline",
+      "expected": "\"Insufficient evidence\"",
+      "actual": "\"Insufficient evidence\"",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Policy QA",
+      "test": "Draft policies excluded",
+      "mode": "Offline",
+      "expected": "false",
+      "actual": "false",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Data discovery",
+      "test": "aadhaar_number",
+      "mode": "Offline",
+      "expected": "[\"Government Identity\", \"High\", true]",
+      "actual": "[\"Government Identity\", \"High\", true]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Data discovery",
+      "test": "pan_number",
+      "mode": "Offline",
+      "expected": "[\"Government Identity\", \"High\", true]",
+      "actual": "[\"Government Identity\", \"High\", true]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Data discovery",
+      "test": "account_number",
+      "mode": "Offline",
+      "expected": "[\"Financial Identifier\", \"High\", true]",
+      "actual": "[\"Financial Identifier\", \"High\", true]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Data discovery",
+      "test": "email",
+      "mode": "Offline",
+      "expected": "[\"Contact Information\", \"Medium\", true]",
+      "actual": "[\"Contact Information\", \"Medium\", true]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Data discovery",
+      "test": "customer_name",
+      "mode": "Offline",
+      "expected": "[\"Personal Identity\", \"Medium\", true]",
+      "actual": "[\"Personal Identity\", \"Medium\", true]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Data discovery",
+      "test": "branch_code",
+      "mode": "Offline",
+      "expected": "[\"Not identified\", \"Low\", false]",
+      "actual": "[\"Not identified\", \"Low\", false]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Data discovery",
+      "test": "misc",
+      "mode": "Offline",
+      "expected": "[\"Contact Information\", \"Medium\", true]",
+      "actual": "[\"Contact Information\", \"Medium\", true]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Data discovery",
+      "test": "product_id",
+      "mode": "Offline",
+      "expected": "[\"Not identified\", \"Low\", false]",
+      "actual": "[\"Not identified\", \"Low\", false]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Data discovery",
+      "test": "Sample database expected schema",
+      "mode": "Offline",
+      "expected": "[3, 22]",
+      "actual": "[3, 22]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Data discovery",
+      "test": "Sample database risk counts (given rules)",
+      "mode": "Offline",
+      "expected": "[16, 5]",
+      "actual": "[16, 5]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Monitoring",
+      "test": "Initial demo discovery",
+      "mode": "Offline",
+      "expected": "[2, 2]",
+      "actual": "[2, 2]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Monitoring",
+      "test": "Duplicate detection",
+      "mode": "Offline",
+      "expected": "[0, 2]",
+      "actual": "[0, 2]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Monitoring",
+      "test": "New demo publication",
+      "mode": "Offline",
+      "expected": "[1, 3]",
+      "actual": "[1, 3]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Monitoring",
+      "test": "Reviewed state retained",
+      "mode": "Offline",
+      "expected": "1",
+      "actual": "1",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Monitoring",
+      "test": "Demo and live storage isolated",
+      "mode": "Offline",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Monitoring",
+      "test": "Reject lookalike hostname",
+      "mode": "Offline",
+      "expected": "false",
+      "actual": "false",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Monitoring",
+      "test": "Accept RBI hostname",
+      "mode": "Offline",
+      "expected": "true",
+      "actual": "true",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Monitoring",
+      "test": "RSS parsing (mocked network)",
+      "mode": "Offline",
+      "expected": "[\"Test circular\"]",
+      "actual": "[\"Test circular\"]",
+      "result": "PASS",
+      "details": ""
+    },
+    {
+      "module": "Live integration",
+      "test": "Actual Gemini extraction",
+      "mode": "Not run",
+      "expected": "",
+      "actual": "",
+      "result": "SKIP",
+      "details": "Run with --live if desired"
+    },
+    {
+      "module": "Live integration",
+      "test": "Actual Gemini gap classification",
+      "mode": "Not run",
+      "expected": "",
+      "actual": "",
+      "result": "SKIP",
+      "details": "Run with --live if desired"
+    },
+    {
+      "module": "Live integration",
+      "test": "Actual Gemini policy QA",
+      "mode": "Not run",
+      "expected": "",
+      "actual": "",
+      "result": "SKIP",
+      "details": "Run with --live if desired"
+    },
+    {
+      "module": "Live integration",
+      "test": "Live RBI feed",
+      "mode": "Not run",
+      "expected": "",
+      "actual": "",
+      "result": "SKIP",
+      "details": "Run with --live if desired"
+    },
+    {
+      "module": "Final acceptance",
+      "test": "3–5 real circulars with independently verified ground truth",
+      "mode": "Not run",
+      "expected": "",
+      "actual": "",
+      "result": "SKIP",
+      "details": "Requires real circulars and expected obligations/policy mappings; not supplied to test runner"
+    },
+    {
+      "module": "UI",
+      "test": "Streamlit browser interaction and visual layout",
+      "mode": "Not run",
+      "expected": "",
+      "actual": "",
+      "result": "SKIP",
+      "details": "Manual browser acceptance testing required"
+    }
+  ]
+}

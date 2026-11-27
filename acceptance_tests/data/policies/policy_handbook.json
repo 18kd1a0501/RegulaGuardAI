@@ -1,0 +1,50 @@
+[
+  {
+    "policy_id": "POL-001",
+    "title": "Credit reporting frequency",
+    "content": "Credit information is updated monthly only.",
+    "approval_status": "Approved"
+  },
+  {
+    "policy_id": "POL-002",
+    "title": "Credit submission deadline",
+    "content": "Credit information is submitted ten calendar days after each reporting period.",
+    "approval_status": "Approved"
+  },
+  {
+    "policy_id": "POL-003",
+    "title": "Penal charge capitalization",
+    "content": "Loan system computes further interest on outstanding penal charges.",
+    "approval_status": "Approved"
+  },
+  {
+    "policy_id": "POL-004",
+    "title": "Board approved penal charge policy",
+    "content": "A penal charges policy has been approved by the board and implemented.",
+    "approval_status": "Approved"
+  },
+  {
+    "policy_id": "POL-005",
+    "title": "Penal charge disclosure",
+    "content": "Amount and reason for penal charges are disclosed in loan agreements, applicable key fact statements and website interest rates and service charges section.",
+    "approval_status": "Approved"
+  },
+  {
+    "policy_id": "POL-006",
+    "title": "Payment accessibility review",
+    "content": "No accessibility review of payment systems or devices has been performed.",
+    "approval_status": "Approved"
+  },
+  {
+    "policy_id": "POL-007",
+    "title": "Security of accessibility modifications",
+    "content": "All accessibility modifications undergo security testing and release is blocked if system security would be compromised.",
+    "approval_status": "Approved"
+  },
+  {
+    "policy_id": "POL-008",
+    "title": "Accessibility action plan deadline",
+    "content": "Details of devices needing accessibility modifications and a time-bound action plan were submitted to RBI 60 days after circular issue.",
+    "approval_status": "Approved"
+  }
+]

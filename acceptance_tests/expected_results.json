@@ -1,0 +1,135 @@
+[
+  {
+    "test_id": "RBI-01",
+    "filename": "credit_reporting.pdf",
+    "clause": "2",
+    "title": "Credit reporting frequency",
+    "requirement": "Update credit information fortnightly or more frequently by agreement.",
+    "expected_status": "Non-compliant",
+    "policy_id": "POL-001",
+    "control_id": "CTL-001",
+    "owner": "Regulatory Reporting Team",
+    "patterns": [
+      "fortnight|15th",
+      "updat|frequen|interval"
+    ],
+    "source_url": "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=12718"
+  },
+  {
+    "test_id": "RBI-02",
+    "filename": "credit_reporting.pdf",
+    "clause": "2",
+    "title": "Credit submission deadline",
+    "requirement": "Submit credit information within seven calendar days of the reporting fortnight.",
+    "expected_status": "Non-compliant",
+    "policy_id": "POL-002",
+    "control_id": "CTL-002",
+    "owner": "Regulatory Reporting Team",
+    "patterns": [
+      "seven|\\b7\\b",
+      "submi",
+      "day"
+    ],
+    "source_url": "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=12718"
+  },
+  {
+    "test_id": "RBI-03",
+    "filename": "penal_charges.pdf",
+    "clause": "3(i)",
+    "title": "Penal charge capitalization",
+    "requirement": "Do not capitalize penal charges or compute further interest on them.",
+    "expected_status": "Non-compliant",
+    "policy_id": "POL-003",
+    "control_id": "CTL-003",
+    "owner": "Lending Operations",
+    "patterns": [
+      "penal charge",
+      "capitali[sz]|further interest|interest on"
+    ],
+    "source_url": "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=12527&Mode=0&fn=2"
+  },
+  {
+    "test_id": "RBI-04",
+    "filename": "penal_charges.pdf",
+    "clause": "3(iii)",
+    "title": "Board approved penal charge policy",
+    "requirement": "Maintain a board-approved policy for penal charges on loans.",
+    "expected_status": "Compliant",
+    "policy_id": "POL-004",
+    "control_id": "CTL-004",
+    "owner": "Lending Governance",
+    "patterns": [
+      "board",
+      "polic",
+      "penal"
+    ],
+    "source_url": "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=12527&Mode=0&fn=2"
+  },
+  {
+    "test_id": "RBI-05",
+    "filename": "penal_charges.pdf",
+    "clause": "3(vi)",
+    "title": "Penal charge disclosure",
+    "requirement": "Disclose amount and reason for penal charges in loan agreement, applicable terms or KFS and website.",
+    "expected_status": "Compliant",
+    "policy_id": "POL-005",
+    "control_id": "CTL-005",
+    "owner": "Customer Communications",
+    "patterns": [
+      "disclos",
+      "penal charge",
+      "loan agreement|key fact|website|\\bkfs\\b"
+    ],
+    "source_url": "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=12527&Mode=0&fn=2"
+  },
+  {
+    "test_id": "RBI-06",
+    "filename": "payment_accessibility.pdf",
+    "clause": "2",
+    "title": "Payment accessibility review",
+    "requirement": "Review payment systems and devices for accessibility to persons with disabilities.",
+    "expected_status": "Non-compliant",
+    "policy_id": "POL-006",
+    "control_id": "CTL-006",
+    "owner": "Digital Payments Team",
+    "patterns": [
+      "accessib|disabilit",
+      "review|assess",
+      "payment|device"
+    ],
+    "source_url": "https://rbi.org.in/scripts/RTGS_Notification.aspx?Id=12741"
+  },
+  {
+    "test_id": "RBI-07",
+    "filename": "payment_accessibility.pdf",
+    "clause": "2",
+    "title": "Security of accessibility modifications",
+    "requirement": "Ensure accessibility modifications do not compromise system security.",
+    "expected_status": "Compliant",
+    "policy_id": "POL-007",
+    "control_id": "CTL-007",
+    "owner": "IT Security Team",
+    "patterns": [
+      "secur",
+      "modif|enhanc|accessib"
+    ],
+    "source_url": "https://rbi.org.in/scripts/RTGS_Notification.aspx?Id=12741"
+  },
+  {
+    "test_id": "RBI-08",
+    "filename": "payment_accessibility.pdf",
+    "clause": "3",
+    "title": "Accessibility action plan deadline",
+    "requirement": "Submit details and time-bound action plan to RBI within one month of circular issue.",
+    "expected_status": "Non-compliant",
+    "policy_id": "POL-008",
+    "control_id": "CTL-008",
+    "owner": "Digital Payments Governance",
+    "patterns": [
+      "one month|1 month|30 day",
+      "action plan|plan of action",
+      "submi|reserve bank|\\brbi\\b"
+    ],
+    "source_url": "https://rbi.org.in/scripts/RTGS_Notification.aspx?Id=12741"
+  }
+]

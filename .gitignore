@@ -1,0 +1,23 @@
+venv/
+.env
+pycache/
+.pyc
+.db
+.pytest_cache/
+# Database and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Repair and inspection files
+repair_duplicate_findings*.py
+inspect_*.py
+*_inspection.txt
+
+# Secrets
+.env
+.env.*
+venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Documents\RegulaGuardAI\acceptance_test.py", line 136, in <module>
+    docs,expected=prepare()
+                  ^^^^^^^^^
+  File "C:\Users\Administrator\Documents\RegulaGuardAI\acceptance_test.py", line 56, in prepare
+    with fitz.open(path) as pdf:
+         ^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Documents\RegulaGuardAI\venv\Lib\site-packages\pymupdf\__init__.py", line 3023, in __init__
+    raise FileNotFoundError(f"no such file: '{filename}'")
+pymupdf.FileNotFoundError: no such file: 'C:\Users\Administrator\Documents\RegulaGuardAI\acceptance_tests\circulars\credit_reporting.pdf'

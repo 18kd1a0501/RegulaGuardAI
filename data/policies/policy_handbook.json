@@ -1,0 +1,26 @@
+[
+  {
+    "policy_id": "POL-001",
+    "title": "Privileged Access Review",
+    "content": "Privileged user access must be reviewed every 180 days.",
+    "approval_status": "Approved"
+  },
+  {
+    "policy_id": "POL-002",
+    "title": "Log Retention",
+    "content": "System access logs must be retained for 6 months.",
+    "approval_status": "Approved"
+  },
+  {
+    "policy_id": "POL-003",
+    "title": "Multi-Factor Authentication",
+    "content": "MFA is mandatory for all privileged accounts.",
+    "approval_status": "Approved"
+  },
+  {
+    "policy_id": "POL-004",
+    "title": "Incident Reporting",
+    "content": "Security incidents must be reported within 24 hours.",
+    "approval_status": "Approved"
+  }
+]
